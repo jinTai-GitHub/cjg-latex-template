@@ -1,0 +1,91 @@
+% ============================================================
+% template.tex — cjg.cls 的最小可编译示例
+% 这里只放示例文字，不包含任何作者论文内容。
+% 编译：xelatex -> bibtex -> xelatex -> xelatex
+% ============================================================
+\documentclass{cjg}
+
+\begin{document}
+
+\cjgtitle{期刊论文中文标题（示例）}
+\cjgauthor{作者一$^{1}$，作者二$^{2}$，通信作者$^{1,*}$}
+\cjgaffil{$^{1}$ 单位名称（大学具体到院系），城市 邮编\\
+$^{2}$ 单位名称，城市 邮编}
+
+\cjgabstract{这里填写中文摘要。摘要应概括研究目的、方法、主要结果和结论，不重复正文，也不加入摘要之外的评论。示例文字仅用于检查模板的字体、行距、行号和版式。}
+\cjgkeywords{关键词一；关键词二；关键词三；关键词四}
+
+\cjgengtitle{English Title of the Manuscript (Example)}
+\cjgengauthor{AUTHOR One$^{1}$, AUTHOR Two$^{2}$, CORRESPONDING Author$^{1,*}$}
+\cjgengaffil{$^{1}$ Department, University, City Postcode, China\\
+$^{2}$ Institution, City Postcode, China}
+
+\cjgengabstract{This is a placeholder for the English abstract. It should correspond to the Chinese abstract and may provide more detail on the purpose, methods, results, and conclusions. The text here is only a layout example for the template.}
+\cjgengkeywords{keyword one; keyword two; keyword three; keyword four}
+
+% 首页脚注：正式投稿时填写真实基金项目和作者简介
+\cjgfund{基金项目示例：国家自然科学基金项目（编号：XXXXXXXX）。}
+\cjgbio{作者简介示例：作者一，男，19XX 年出生，20XX 年毕业于 XX 大学，主要从事 XX 研究。E-mail: example@example.com}
+
+\makefrontmatter
+
+\linenumbers
+
+\setcounter{section}{-1}
+
+\section{引言}
+这里是引言示例。正文使用 1.5 倍行距，左侧带连续行号；标题层级从“0 引言”开始。参考示例见文献\citep{lamport1994}。
+
+\section{方法}
+\subsection{方法概述}
+这里是小节示例。模板支持 1、1.1、1.1.1 三级标题。
+
+\subsection{公式示例}
+行内公式如 \(a^2+b^2=c^2\)，独立公式为
+\begin{equation}
+  \label{eq:demo}
+  \mathbf{A}\mathbf{x}=\mathbf{b}.
+\end{equation}
+
+\section{图表示例}
+图~\ref{fig:demo} 和表~\ref{tab:demo} 分别演示中英文双语图题和表题。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw, rounded corners=2pt, minimum width=3.2cm, minimum height=0.8cm, align=center},
+      arrow/.style={-latex, thick}]
+    \node[box] (a) {输入};
+    \node[box, right=1.2cm of a] (b) {处理};
+    \node[box, right=1.2cm of b] (c) {输出};
+    \draw[arrow] (a) -- (b);
+    \draw[arrow] (b) -- (c);
+  \end{tikzpicture}
+  \bicaption{模板图题示例}{Example figure caption for the template.}
+  \label{fig:demo}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \bitabcaption{模板表题示例}{Example table caption for the template.}
+  \label{tab:demo}
+  \begin{tabular}{lcc}
+    \toprule
+    项目 & 数值 A & 数值 B \\
+    \midrule
+    示例一 & 1.0 & 2.0 \\
+    示例二 & 3.0 & 4.0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{结论}
+这里是结论示例。正式论文中应给出科学结论、尚待解决的问题和后续研究建议。
+
+\section*{致谢}
+感谢示例合作者与资助方。
+
+\bibliographystyle{plainnat}
+\bibliography{refs-sample}
+
+\end{document}

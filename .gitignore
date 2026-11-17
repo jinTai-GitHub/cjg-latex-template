@@ -1,0 +1,50 @@
+# ============================================================
+# Author manuscript — must never be tracked
+# ============================================================
+/main.tex
+/sections/
+/refs.bib
+/JOURNAL_REQUIREMENTS_CHECKLIST.md
+../images/
+
+# ============================================================
+# LaTeX build products
+# ============================================================
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+
+# Compiled PDFs and preview images
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Keep the template sources
+!cjg.cls
+!template.tex
+!refs-sample.bib
+!README.md
+!compile.ps1
+
+/gbt7714-2015-authoryear.bst
