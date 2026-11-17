@@ -130,10 +130,10 @@
   \vspace{1.0em}
 
   \ifx\@cjgfund\@cjgempty\else
-    \begingroup\renewcommand\thefootnote{}\footnotetext{\@cjgfund}\endgroup
+    \begingroup\renewcommand\thefootnote{}\footnotetext{基金项目：\@cjgfund}\endgroup
   \fi
   \ifx\@cjgbio\@cjgempty\else
-    \begingroup\renewcommand\thefootnote{}\footnotetext{\@cjgbio}\endgroup
+    \begingroup\renewcommand\thefootnote{}\footnotetext{作者简介：\@cjgbio}\endgroup
   \fi
 }
 
