@@ -6,13 +6,14 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{cjg}[2026/11/17 v1.0 CJG submission template]
 
-\LoadClass[UTF8,a4paper,10pt]{ctexart}
+\LoadClass[UTF8,a4paper,12pt]{ctexart}
 
 \RequirePackage{geometry}
 \geometry{left=2.4cm,right=2.4cm,top=2.4cm,bottom=2.3cm}
 
 \RequirePackage{fontspec}
 \setmainfont{Times New Roman}
+\setCJKmainfont{SimSun}
 
 \RequirePackage{amsmath,amssymb,amsthm,bm}
 \RequirePackage{graphicx}
@@ -33,7 +34,7 @@
 \setlength{\emergencystretch}{2em}
 \linespread{1.5}
 \setlength{\linenumbersep}{6pt}
-\renewcommand{\linenumberfont}{\normalfont\footnotesize\sffamily}
+\renewcommand{\linenumberfont}{\rmfamily\footnotesize}
 \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
 \renewcommand{\arraystretch}{1.08}
@@ -47,27 +48,27 @@
 \newcommand{\trans}{^{\mathrm{T}}}
 \newcommand{\herm}{^{\mathrm{H}}}
 
-\captionsetup{font=small,labelfont=bf,labelsep=quad,justification=centering}
-\captionsetup[subfigure]{font=small,labelfont=bf,justification=centering}
+\captionsetup{font=small,labelsep=quad,justification=centering}
+\captionsetup[subfigure]{font=small,labelsep=quad,justification=centering}
 \renewcommand{\figurename}{图}
 \renewcommand{\tablename}{表}
 
 \ctexset{
   section/name={},
   section/number=\arabic{section},
-  section/format=\large\bfseries,
+  section/format=\large\songti,
   section/aftername=\quad,
   section/beforeskip=1.0ex plus 0.2ex,
   section/afterskip=0.7ex plus 0.2ex,
   subsection/name={},
   subsection/number=\arabic{section}.\arabic{subsection},
-  subsection/format=\normalsize\bfseries,
+  subsection/format=\normalsize\songti,
   subsection/aftername=\quad,
   subsection/beforeskip=0.8ex plus 0.2ex,
   subsection/afterskip=0.5ex plus 0.1ex,
   subsubsection/name={},
   subsubsection/number=\arabic{section}.\arabic{subsection}.\arabic{subsubsection},
-  subsubsection/format=\normalsize\bfseries,
+  subsubsection/format=\normalsize\songti,
   subsubsection/aftername=\quad
 }
 
@@ -102,7 +103,7 @@
 \newcommand{\makefrontmatter}{%
   \thispagestyle{plain}%
   \begin{center}
-    {\LARGE\bfseries \@cjgtitle\par}
+    {\LARGE \@cjgtitle\par}
     \vspace{0.9em}
     {\large \@cjgauthor\par}
     \vspace{0.4em}
@@ -110,13 +111,13 @@
   \end{center}
   \vspace{0.6em}
 
-  \noindent\textbf{摘要}\quad{\small \@cjgabstract\par}
+  \noindent 摘要\quad{\small \@cjgabstract\par}
   \vspace{0.35em}
-  \noindent\textbf{关键词}\quad{\small \@cjgkeywords\par}
+  \noindent 关键词\quad{\small \@cjgkeywords\par}
   \vspace{1.1em}
 
   \begin{center}
-    {\large\bfseries \@cjgengtitle\par}
+    {\large \@cjgengtitle\par}
     \vspace{0.6em}
     {\normalsize \@cjgengauthor\par}
     \vspace{0.35em}
@@ -124,16 +125,16 @@
   \end{center}
   \vspace{0.4em}
 
-  \noindent\textbf{Abstract}\quad{\small \@cjgengabstract\par}
+  \noindent Abstract\quad{\small \@cjgengabstract\par}
   \vspace{0.35em}
-  \noindent\textbf{Keywords}\quad{\small \@cjgengkeywords\par}
+  \noindent Keywords\quad{\small \@cjgengkeywords\par}
   \vspace{1.0em}
 
   \ifx\@cjgfund\@cjgempty\else
     \begingroup\renewcommand\thefootnote{}\footnotetext{基金项目：\@cjgfund}\endgroup
   \fi
   \ifx\@cjgbio\@cjgempty\else
-    \begingroup\renewcommand\thefootnote{}\footnotetext{作者简介：\@cjgbio}\endgroup
+    \begingroup\renewcommand\thefootnote{}\footnotetext{\@cjgbio}\endgroup
   \fi
 }
 
@@ -148,4 +149,10 @@
 \makeatother
 
 \pagestyle{plain}
+
+% 首页基金/作者简介脚注不缩进
+\makeatletter
+\renewcommand{\@makefntext}[1]{\noindent #1}
+\makeatother
+
 \endinput
