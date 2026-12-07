@@ -1,14 +1,22 @@
-# CJG LaTeX Template
+# CJG LaTeX 版式实现
 
-一个按《地球物理学报》投稿须知编写的 LaTeX 投稿稿模板。  
-A LaTeX manuscript template for submissions to *Chinese Journal of Geophysics* (地球物理学报).
+> **非官方。** 本仓库与《地球物理学报》编辑部无关，未获其授权或背书。
 
-> This repository is a **private pre-release**. It is not an official journal template.  
-> The license is **not yet granted**; MIT is planned after the author's submission is accepted and the template is verified in practice.
+## ⚠️ 先读这一条：它不能用来投稿
 
-## Why this template exists
+**《地球物理学报》目前只接受 Word 投稿，不接受 PDF 或 LaTeX 源文件。**
+所以这个模板**无法直接用于投稿**。这一点必须先说清楚，免得你下载后发现用不上。
 
-《地球物理学报》公开的投稿要求主要是内容与版式规范，没有提供现成的 LaTeX 模板。本模板把这些要求整理为一个可直接编译的 `ctexart` 类文件，重点包括：
+那它还有什么用？两个：
+
+1. **写作期的排版预览。** 在用 Word 定稿之前，用 LaTeX 把公式、三线表、双语图题与表题、首页脚注排干净，看清版式是否符合投稿须知，再决定 Word 里怎么调。
+2. **作为其他中文期刊模板的起点。** 《地球物理学报》投稿须知对首页脚注、中英双语标题、连续行号、1.5 倍行距这些细节规定得比较细，`cjg.cls` 把这些要求逐条实现了一遍。改造成别的刊的模板，比从零写快得多。
+
+如果你要的是「能直接投稿的 LaTeX 模板」，**这个仓库不是你要的东西。**
+
+## 它实现了什么
+
+《地球物理学报》公开的投稿要求以内容与版式规范为主，没有现成的 LaTeX 模板。本仓库把这些要求整理为一个可编译的 `ctexart` 类文件，覆盖：
 
 - A4 单栏投稿稿；
 - 中文标题、作者、单位、摘要、关键词；
@@ -37,6 +45,7 @@ template.tex            最小可编译示例（不含任何作者论文内容�
 refs-sample.bib         示例参考文献
 compile.ps1             Windows 编译脚本
 README.md               本文件
+LICENSE                 MIT
 .gitignore              忽略作者论文与编译产物
 ```
 
@@ -55,9 +64,9 @@ xelatex -interaction=nonstopmode template.tex
 .\compile.ps1
 ```
 
-## Use as a manuscript template
+## 用法
 
-1. 复制 `template.tex` 为你的论文主文件；
+1. 复制 `template.tex` 为你的主文件；
 2. 填写 `\cjgtitle`、`\cjgauthor`、`\cjgaffil` 等字段；
 3. 在 `\makefrontmatter` 之前填写基金项目和作者简介；
 4. 正文中用 `\section`、`\subsection`、`\subsubsection` 组织章节；
@@ -88,9 +97,9 @@ xelatex -interaction=nonstopmode template.tex
 \setcounter{section}{-1}
 ```
 
-`\cjgfund` 和 `\cjgbio` 留空时不会生成首页脚注；正式投稿时应填写真实信息。
+`\cjgfund` 和 `\cjgbio` 留空时不会生成首页脚注；正式提交时请填写真实信息。
 
-### Bilingual captions
+### 双语图题 / 表题
 
 ```tex
 \begin{figure}[htbp]
@@ -118,12 +127,13 @@ xelatex -interaction=nonstopmode template.tex
 
 ## Notes and limitations
 
-- 这是**投稿稿**版式，不是期刊最终印刷版式；编辑部可能按自己的版式重新排版。
-- 图中文字字号、国界底图、符号正斜体等要求无法由 LaTeX 类文件自动保证，需要作者逐图、逐式核查。
-- 参考文献默认示例使用 `plainnat`；正式投稿时请按期刊要求替换为相应的 `gbt7714` 样式或其他指定样式。
+- **不生成 Word。** 本模板产出 PDF；若最终需要提交 Word，需另行转换（如 pandoc），转换结果必须逐项人工核对，期刊版式要求不会自动满足。
+- 这是投稿稿版式，不是期刊最终印刷版式；编辑部可能按自己的版式重新排版。
+- 图中文字字号、国界底图、符号正斜体等要求无法由 LaTeX 类文件自动保证，需要逐图、逐式核查。
+- 参考文献默认示例使用 `plainnat`；正式使用请按目标期刊要求替换为 `gbt7714` 或其他指定样式。
 - 模板中的示例文字、作者、单位、基金和邮箱均为占位符，不对应任何真实论文。
+- 本仓库只包含模板本身，**不含任何论文正文、图片或数据**（见 `.gitignore`）。
 
 ## License
 
-目前**未授予开源许可证**。作者计划在论文完成投稿并确认模板可用后，以 MIT License 开源。  
-在此之前，请勿复制、分发或用于商业用途。
+MIT，见 [LICENSE](LICENSE)。
